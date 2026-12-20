@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shapeiro: sistema para academia, box e estúdio com app do aluno</title>
+<meta name="description" content="Alunos, mensalidades, check-in, treinos e WOD num painel só. O aluno treina pelo celular com o Shapinho. A partir de R$ 59 por mês.">
+<meta property="og:title" content="Shapeiro: a academia inteira num lugar só">
+<meta property="og:description" content="Painel de gestão e app do aluno, com o mascote que treina junto.">
+<meta property="og:image" content="https://xconex.github.io/shapeiro-site/img/app-do-aluno.webp">
+<link rel="icon" href="img/icone-192.png">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fontes/barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fontes/barlow-500.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fontes/barlow-700.woff2) format("woff2")}
+@font-face{font-family:BarlowC;font-weight:700;font-display:swap;src:url(fontes/barlow-condensed-700.woff2) format("woff2")}
+:root{--coral:#d95838;--ink:#17181d;--soft:#5d6069;--paper:#f4f3ef;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.55 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-family:BarlowC,Barlow,sans-serif;line-height:1.02}
+h1{font-size:clamp(44px,7vw,82px)}
+h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:12px}
+h3{font-size:20px;line-height:1.2;margin-bottom:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font:700 24px BarlowC,sans-serif;color:inherit;text-decoration:none}
+.brand img{width:36px;border-radius:10px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:var(--soft);text-decoration:none;font-weight:500}
+.btn{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;padding:14px 26px;font-weight:700;text-decoration:none;border:0}
+nav .btn{color:#fff;padding:10px 20px}
+.btn.alt{background:var(--ink)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;padding:40px 0 60px}
+.hero p{font-size:20px;color:var(--soft);margin:20px 0 28px;max-width:34em}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.mascot{justify-self:center;width:min(400px,80%);animation:bob 3.6s ease-in-out infinite;filter:drop-shadow(0 30px 24px rgb(120 50 30/.25))}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-1.5deg)}}
+section{padding:64px 0}
+section > .wrap > p{color:var(--soft);max-width:40em;margin-bottom:32px}
+.shot{border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgb(20 20 30/.10);background:var(--card)}
+.scroll{overflow-x:auto;border-radius:28px}
+.crop{aspect-ratio:1280/700}
+.crop img{width:100%;height:100%;object-fit:cover;object-position:top}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border-radius:24px;padding:24px}
+.card p{color:var(--soft);font-size:16px}
+.dark{background:var(--ink);color:#fff}
+.dark > .wrap > p{color:#b9bbc3}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chips span{background:var(--card);border-radius:999px;padding:10px 20px;font-weight:500}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.plan{background:var(--card);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.plan.hi{background:var(--ink);color:#fff}
+.price{font:700 46px/1 BarlowC,sans-serif}
+.price small{font:500 15px Barlow,sans-serif;opacity:.65}
+.plan p{opacity:.72;font-size:15px;flex:1}
+.plan .btn{text-align:center;margin-top:12px;padding:11px}
+details{background:var(--card);border-radius:18px;padding:18px 22px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--soft);margin-top:10px}
+.final{text-align:center}
+.final img{width:180px;margin:0 auto 12px}
+.final p{margin-inline:auto}
+footer{padding:30px 0 40px;color:var(--soft);font-size:14px;text-align:center}
+.lifter{aspect-ratio:760/406;width:min(460px,100%);margin:0 auto 32px;background:url(img/levanta-quadros.webp) 0 0/400% 100% no-repeat;animation:frames 2.2s step-end infinite}
+@keyframes frames{0%{background-position:0 0}8%{background-position:33.333% 0}14%{background-position:66.667% 0}20%{background-position:100% 0}46%{background-position:66.667% 0}58%{background-position:33.333% 0}72%,100%{background-position:0 0}}
+.hero > div > *{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero > div > p{animation-delay:.12s}
+.hero > div > .actions{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.reveal{opacity:0;translate:0 28px;transition:opacity .6s,translate .6s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;translate:0 0}
+.card,.plan{transition:opacity .6s,translate .6s cubic-bezier(.2,.7,.2,1),transform .2s}
+.card:hover,.plan:hover{transform:translateY(-4px)}
+@media print{.reveal{opacity:1;translate:none}}
+@media (max-width:760px){
+ nav a:not(.btn){display:none}
+ .hero{grid-template-columns:1fr;text-align:center;padding-top:10px}
+ .hero .actions{justify-content:center}
+ .mascot{order:-1;width:220px}
+ .scroll img{min-width:760px}
+ section{padding:44px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="#"><img src="img/icone-192.png" alt="">Shapeiro</a>
+  <nav><a href="#app">App do aluno</a><a href="#painel">Painel</a><a href="#precos">Preços</a><a class="btn" data-zap="Olá! Quero conhecer o Shapeiro." href="#contato">Falar com a gente</a></nav>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>A academia inteira num lugar só. E um parceiro de treino no bolso do aluno.</h1>
+    <p>Shapeiro cuida de alunos, mensalidades, check-in e treinos. No celular, o Shapinho mostra o exercício, conta as repetições e chama o aluno de volta.</p>
+    <div class="actions"><a class="btn" data-zap="Olá! Quero uma demonstração do Shapeiro." href="#contato">Pedir demonstração</a><a class="btn alt" href="#precos">Ver preços</a></div>
+  </div>
+  <img class="mascot" src="img/aceno.webp" alt="Shapinho, o kettlebell laranja do Shapeiro, dando tchauzinho" width="560" height="500">
+</div>
+
+<section id="app"><div class="wrap">
+  <h2>O aluno abre e já sabe o que fazer</h2>
+  <p>Treino do dia, contagem guiada, recordes, aulas, mensalidade e check-in por QR, direto no celular e com a marca da academia.</p>
+  <div class="scroll"><img src="img/app-do-aluno.webp" alt="Quatro telas do app do aluno: início, treino, contagem de repetições e amigos" loading="lazy"></div>
+  <div class="cards">
+    <div class="card"><h3>Evolução no corpo 3D</h3><p>Os músculos trabalhados e a avaliação física aparecem num manequim que o aluno entende.</p></div>
+    <div class="card"><h3>Amigos e desafios</h3><p>Convite por código, stories e desafios dentro da própria academia.</p></div>
+    <div class="card"><h3>Mensalidade sem constrangimento</h3><p>O aluno vê o que deve e paga por Pix pelo app.</p></div>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <h2>O Shapinho treina junto</h2>
+  <p>Ele levanta barra, halter e kettlebell na frente do aluno, no ritmo da série. São 375 exercícios no catálogo, todos com o boneco 3D dos músculos.</p>
+  <div class="lifter" role="img" aria-label="Shapinho levantando uma barra com anilhas"></div>
+  <div class="shot"><img src="img/animacoes.webp" alt="O mascote fazendo diferentes exercícios com barra, bola e halteres" loading="lazy"></div>
+</div></section>
+
+<section id="painel"><div class="wrap">
+  <h2>A recepção e o dono no mesmo painel</h2>
+  <p>Quem está ativo, quanto entrou no mês e quem está atrasado, sem planilha.</p>
+  <div class="shot crop"><img src="img/inicio.webp" alt="Tela inicial do painel com alunos ativos, valor recebido e em atraso" loading="lazy"></div>
+  <div class="cards">
+    <div class="card"><h3>Dinheiro</h3><p>Planos, mensalidades com Pix, multa e juros, pagamento parcial, despesas, loja e fechamento do dia.</p></div>
+    <div class="card"><h3>Recepção</h3><p>Check-in, catraca, matrícula online, WhatsApp e agenda de aulas com vagas por horário.</p></div>
+    <div class="card"><h3>Treino</h3><p>Monte treinos, registre avaliações e publique o WOD. O modo TV tem cronômetro, contador e som.</p></div>
+    <div class="card"><h3>Começo fácil</h3><p>Tour guiado, primeiros passos, tutoriais com imagens e importação de alunos por planilha.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Do seu jeito de treinar</h2>
+  <p>Vale para uma unidade ou várias. Os dados de cada academia ficam separados, com trava no próprio banco.</p>
+  <div class="chips"><span>Musculação</span><span>CrossFit</span><span>Hyrox</span><span>Pilates</span><span>Personal</span></div>
+</div></section>
+
+<section id="precos"><div class="wrap">
+  <h2>Preço pelo tamanho da academia</h2>
+  <p>Cobrança mensal conforme o número de alunos ativos.</p>
+  <div class="plans">
+    <div class="plan"><h3>Personal</h3><div class="price">R$ 59 <small>/mês</small></div><p>Até 30 alunos ativos</p><a class="btn alt" data-zap="Olá! Quero o plano Personal do Shapeiro." href="#contato">Escolher</a></div>
+    <div class="plan"><h3>Start</h3><div class="price">R$ 149 <small>/mês</small></div><p>Até 100 alunos ativos</p><a class="btn alt" data-zap="Olá! Quero o plano Start do Shapeiro." href="#contato">Escolher</a></div>
+    <div class="plan hi"><h3>Pro</h3><div class="price">R$ 249 <small>/mês</small></div><p>Até 300 alunos ativos</p><a class="btn" data-zap="Olá! Quero o plano Pro do Shapeiro." href="#contato">Escolher</a></div>
+    <div class="plan"><h3>Top</h3><div class="price">R$ 399 <small>/mês</small></div><p>Até 700 alunos ativos</p><a class="btn alt" data-zap="Olá! Quero o plano Top do Shapeiro." href="#contato">Escolher</a></div>
+    <div class="plan"><h3>Rede</h3><div class="price">R$ 599 <small>/mês</small></div><p>Acima de 700 alunos ativos</p><a class="btn alt" data-zap="Olá! Quero o plano Rede do Shapeiro." href="#contato">Escolher</a></div>
+  </div>
+  <h3 style="margin:40px 0 14px">Implantação, paga uma vez</h3>
+  <div class="cards" style="margin-top:0">
+    <div class="card"><h3>Essencial · R$ 497</h3><p>Configuração e 1 treinamento online.</p></div>
+    <div class="card"><h3>Completa · R$ 997</h3><p>Importação de alunos, Pix, WhatsApp e 2 treinamentos.</p></div>
+    <div class="card"><h3>Premium · R$ 2.490</h3><p>Domínio próprio, catraca e a marca da academia dentro do app (logo, nome e cores).</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Perguntas comuns</h2>
+  <details><summary>O aluno precisa baixar na loja?</summary><p>Não. Ele abre pelo navegador do celular e pode adicionar à tela de início.</p></details>
+  <details><summary>Já tenho alunos cadastrados em outro lugar. E agora?</summary><p>Dá para importar de uma planilha CSV. Na implantação Completa a gente faz isso com você.</p></details>
+  <details><summary>Funciona com a minha catraca?</summary><p>Depende do modelo. Mande a marca e o modelo antes de contratar e a gente confirma.</p></details>
+  <details><summary>E os dados dos meus alunos?</summary><p>São da academia. Cada academia enxerga só os próprios dados, e o sistema tem recursos para atender pedidos da LGPD.</p></details>
+</div></section>
+
+<section class="final" id="contato"><div class="wrap">
+  <img src="img/comemora.webp" alt="" loading="lazy">
+  <h2>Quer ver rodando na sua academia?</h2>
+  <p>A gente mostra o painel e o app com o seu caso.</p>
+  <a class="btn" id="zap-final" data-zap="Olá! Quero uma demonstração do Shapeiro." href="#contato">Chamar no WhatsApp</a>
+</div></section>
+</main>
+
+<footer class="wrap">Shapeiro por Wavex</footer>
+
+<script>
+// Número com DDI e DDD, só dígitos. Ex.: 5511999998888
+const WHATSAPP = '';
+if (WHATSAPP) for (const a of document.querySelectorAll('[data-zap]')) {
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.zap)}`;
+  a.target = '_blank'; a.rel = 'noopener';
+}
+// Os blocos sobem quando entram na tela; sem JavaScript ou com "reduzir movimento", ficam parados e visíveis
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).forEach((e, i) => {
+    e.target.style.transitionDelay = `${i * 80}ms`; e.target.classList.add('in'); io.unobserve(e.target);
+    e.target.addEventListener('transitionend', () => (e.target.style.transitionDelay = ''), { once: true });
+  }), { threshold: 0.12 });
+  for (const el of document.querySelectorAll('section h2, section > .wrap > p, .card, .plan, .shot, .scroll, .chips, details')) { el.classList.add('reveal'); io.observe(el); }
+}
+</script>
+</body>
+</html>
